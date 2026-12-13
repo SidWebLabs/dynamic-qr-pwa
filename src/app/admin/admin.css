@@ -1,0 +1,35 @@
+.admin-app {
+  --admin-navy: #0e2060;
+  --admin-navy-deep: #0a0f2e;
+  --admin-blue: #1e50c8;
+  --admin-lavender: #ede9fe;
+  --admin-selected: #e8ecf7;
+  font-family: var(--font-dm), sans-serif;
+  color: #0f172a;
+}
+
+.admin-app h1,
+.admin-app h2,
+.admin-app h3,
+.admin-heading {
+  font-family: var(--font-sora), sans-serif;
+}
+
+.admin-btn-primary {
+  background: #0e2060;
+  color: #fff;
+  font-family: var(--font-sora), sans-serif;
+  font-weight: 600;
+}
+
+.admin-btn-primary:hover {
+  background: #1a3a8f;
+}
+
+.admin-btn-outline {
+  border: 2px solid #0f172a;
+  color: #0f172a;
+  background: #fff;
+  font-family: var(--font-sora), sans-serif;
+  font-weight: 600;
+}

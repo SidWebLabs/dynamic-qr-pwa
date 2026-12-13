@@ -8,9 +8,11 @@ import {
 } from "react-icons/fi";
 import { RiQrCodeLine } from "react-icons/ri";
 import { useAuth } from "@/context/AuthContext";
+import { useAdminAuth } from "@/context/AdminAuthContext";
 
 function LoginForm() {
   const { user, login, isLoading } = useAuth();
+  const { admin, isLoading: adminLoading } = useAdminAuth();
   const router       = useRouter();
   const searchParams = useSearchParams();
   const redirect     = searchParams.get("redirect") || "/";
@@ -26,8 +28,13 @@ function LoginForm() {
   const pinRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   useEffect(() => {
+    if (adminLoading) return;
+    if (admin) {
+      router.replace("/admin");
+      return;
+    }
     if (!isLoading && user) router.replace(redirect);
-  }, [user, isLoading, router, redirect]);
+  }, [user, admin, isLoading, adminLoading, router, redirect]);
 
   // ── Validators ───────────────────────────────────────────
   const validateMobile = (val: string) => {
@@ -102,7 +109,7 @@ function LoginForm() {
     const result = await login({ mobile_no: mobile.trim(), pin: pin.join("") });
 
     if (result.success) {
-      router.replace(redirect);
+      router.replace(result.isAdmin ? "/admin" : redirect);
     } else {
       setError(result.error ?? "Login failed.");
       triggerShake();

@@ -3,6 +3,7 @@ import { Sora, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import { AuthProvider } from "@/context/AuthContext";
+import { AdminAuthProvider } from "@/context/AdminAuthContext";
 import { AccountsProvider } from "@/context/AccountsContext";
 import AuthGuard from "@/components/AuthGuard";
 import { ADSENSE_CLIENT_ID } from "@/config/adsense";
@@ -68,12 +69,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         style={{ fontFamily: "var(--font-dm), sans-serif" }}
       >
         <AuthProvider>
-          <AccountsProvider>
-            <AuthGuard>
-              <Navbar />
-              <main>{children}</main>
-            </AuthGuard>
-          </AccountsProvider>
+          <AdminAuthProvider>
+            <AccountsProvider>
+              <AuthGuard>
+                <Navbar />
+                <main>{children}</main>
+              </AuthGuard>
+            </AccountsProvider>
+          </AdminAuthProvider>
         </AuthProvider>
       </body>
     </html>

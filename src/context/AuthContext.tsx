@@ -5,6 +5,7 @@ import {
     useState, ReactNode, useCallback,
 } from "react";
 import { api } from "@/lib/api";
+import { isAdminUser, saveAdminSession } from "@/lib/adminSession";
 
 // ── Types — match exactly what backend returns ────────────────
 export interface AuthUser {
@@ -18,6 +19,8 @@ export interface AuthUser {
     created_on: string;
     modified_by: number | null;
     modified_on: string;
+    role?: "admin" | "user";
+    role_id?: number;
 }
 
 interface LoginPayload {
@@ -29,7 +32,7 @@ interface AuthContextType {
     user: AuthUser | null;
     token: string | null;
     isLoading: boolean;
-    login: (payload: LoginPayload) => Promise<{ success: boolean; error?: string }>;
+    login: (payload: LoginPayload) => Promise<{ success: boolean; error?: string; isAdmin?: boolean }>;
     logout: () => void;
 }
 
@@ -49,8 +52,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             const savedToken = localStorage.getItem(TOKEN_KEY);
             const savedSession = localStorage.getItem(SESSION_KEY);
             if (savedToken && savedSession) {
-                setToken(savedToken);
-                setUser(JSON.parse(savedSession));
+                const parsed = JSON.parse(savedSession) as AuthUser;
+                if (isAdminUser(parsed)) {
+                    localStorage.removeItem(TOKEN_KEY);
+                    localStorage.removeItem(SESSION_KEY);
+                } else {
+                    setToken(savedToken);
+                    setUser(parsed);
+                }
             }
         } catch { }
         setLoading(false);
@@ -82,13 +91,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 }
 
                 const { user: apiUser, token: apiToken } = res.data;
-
-                // Strip sensitive fields before storing
                 const safeUser: AuthUser = { ...apiUser, pin: undefined };
+
+                if (isAdminUser(safeUser)) {
+                    saveAdminSession(
+                        {
+                            id: String(safeUser.id),
+                            name: safeUser.name,
+                            mobile_no: safeUser.mobile_no,
+                            role: "admin",
+                            role_id: safeUser.role_id ?? 1,
+                            max_account_limit: safeUser.max_account_limit,
+                            is_active: safeUser.is_active,
+                            created_on: safeUser.created_on,
+                        },
+                        apiToken
+                    );
+                    return { success: true, isAdmin: true };
+                }
 
                 localStorage.setItem(TOKEN_KEY, apiToken);
                 localStorage.setItem(SESSION_KEY, JSON.stringify(safeUser));
-
                 setToken(apiToken);
                 setUser(safeUser);
 
