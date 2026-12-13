@@ -67,7 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // ── Login ─────────────────────────────────────────────────
     const login = useCallback(
-        async (payload: LoginPayload): Promise<{ success: boolean; error?: string }> => {
+        async (payload: LoginPayload): Promise<{ success: boolean; error?: string; isAdmin?: boolean }> => {
             const { mobile_no, pin } = payload;
 
             // Client-side validation
