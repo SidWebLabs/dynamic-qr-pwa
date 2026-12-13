@@ -117,7 +117,7 @@ export default function AdminAnalyticsPage() {
 
   return (
     <div className="space-y-6">
-      <motion className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
         <DateFilterDropdown value={filter} onChange={setFilter} />
         <button
           type="button"
@@ -128,7 +128,7 @@ export default function AdminAnalyticsPage() {
           <FiRefreshCw size={16} className={busy ? "animate-spin" : ""} />
           Refresh
         </button>
-      </motion>
+      </div>
 
       {error && (
         <p className="text-sm text-rose-700 bg-rose-50 border border-rose-100 rounded-lg px-4 py-3">
@@ -143,14 +143,14 @@ export default function AdminAnalyticsPage() {
         </p>
       )}
 
-      <motion className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <Kpi icon={FiTrendingUp} label="Period revenue" value={o ? formatINR(o.periodRevenue) : "—"} loading={loadingAnalytics && !o} />
         <Kpi icon={FiZap} label="QR payments" value={o ? String(o.periodQrCount) : "—"} loading={loadingAnalytics && !o} />
         <Kpi icon={FiUsers} label="Total users" value={o ? String(o.totalUsers) : "—"} loading={loadingAnalytics && !o} />
         <Kpi icon={FiActivity} label="New users" value={o ? String(o.newUsersInPeriod) : "—"} sub="In range" loading={loadingAnalytics && !o} />
-      </motion>
+      </div>
 
-      <motion className="grid lg:grid-cols-5 gap-4 lg:gap-6">
+      <div className="grid lg:grid-cols-5 gap-4 lg:gap-6">
         <section className="lg:col-span-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <h2 className="text-sm font-semibold text-slate-900 mb-1">Revenue by date</h2>
           <p className="text-xs text-slate-500 mb-6">Daily QR totals (₹)</p>
@@ -202,7 +202,7 @@ export default function AdminAnalyticsPage() {
             ))}
           </ul>
         </section>
-      </motion>
+      </div>
 
       <section className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
@@ -223,7 +223,7 @@ export default function AdminAnalyticsPage() {
           <p className="p-8 text-center text-slate-500 text-sm">No payments in this range.</p>
         ) : (
           <>
-            <motion className="hidden md:block overflow-x-auto">
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="text-xs text-slate-500 uppercase bg-slate-50 border-b border-slate-100">
@@ -250,8 +250,8 @@ export default function AdminAnalyticsPage() {
                   ))}
                 </tbody>
               </table>
-            </motion>
-            <motion className="md:hidden divide-y divide-slate-100">
+            </div>
+            <div className="md:hidden divide-y divide-slate-100">
               {payments.map((p) => (
                 <div key={p.id} className="p-4">
                   <div className="flex justify-between gap-2 mb-1">
@@ -261,7 +261,7 @@ export default function AdminAnalyticsPage() {
                   <p className="text-xs text-slate-500">{formatDateTime(p.created_on)}</p>
                 </div>
               ))}
-            </motion>
+            </div>
           </>
         )}
 
@@ -296,7 +296,7 @@ function Kpi({
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
       <div className="flex items-center gap-2 text-slate-500 mb-2">
-        <Icon size={16} style={{ color: ADMIN.navy }} />
+        <Icon size={16}/>
         <span className="text-xs font-medium uppercase tracking-wide">{label}</span>
       </div>
       {loading ? (
@@ -311,8 +311,4 @@ function Kpi({
       )}
     </div>
   );
-}
-
-function motion({ className, children }: { className?: string; children?: React.ReactNode }) {
-  return <div className={className}>{children}</div>;
 }

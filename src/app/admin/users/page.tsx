@@ -135,7 +135,7 @@ export default function AdminUsersPage() {
         </div>
       ) : (
         <>
-          <motion className="hidden md:block rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <div className="hidden md:block rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
             <table className="w-full text-sm text-left">
               <thead>
                 <tr className="bg-slate-50 text-xs text-slate-500 uppercase border-b border-slate-200">
@@ -173,9 +173,9 @@ export default function AdminUsersPage() {
                 ))}
               </tbody>
             </table>
-          </motion>
+          </div>
 
-          <motion className="md:hidden space-y-3">
+          <div className="md:hidden space-y-3">
             {users.map((u) => (
               <article key={u.id} className="p-4 rounded-xl border border-slate-200 bg-white shadow-sm flex gap-3">
                 <div
@@ -198,7 +198,7 @@ export default function AdminUsersPage() {
                 </button>
               </article>
             ))}
-          </motion>
+          </div>
 
           {meta && (
             <AdminPagination
@@ -217,8 +217,4 @@ export default function AdminUsersPage() {
       <EditUserModal user={editUser} onClose={() => setEditUser(null)} onSubmit={handleUpdate} />
     </>
   );
-}
-
-function motion({ className, children }: { className?: string; children?: React.ReactNode }) {
-  return <div className={className}>{children}</div>;
 }
